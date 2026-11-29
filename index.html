@@ -120,11 +120,12 @@
         <div><strong>2. Entrega agendada:</strong> consulte seu CEP e escolha o melhor dia para receber.</div>
         <div><strong>3. Pagamento na entrega:</strong> pague no Pix, Cartão ou Dinheiro direto ao entregador.</div>
       </div>
+
       <div style="border-radius:14px;overflow:hidden;margin:0 auto 18px;box-shadow:0 6px 18px rgba(31,29,26,.08);">
         <video src="images/mascara-pote.mp4" autoplay loop muted playsinline style="width:100%;display:block;max-height:320px;object-fit:cover;"></video>
       </div>
 
-      <a href="#LINK-LOGZZ-AQUI" style="display:block;width:100%;background:#2E6347;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:15.5px;padding:18px 20px;border-radius:12px;box-shadow:0 8px 20px rgba(46,99,71,.24);">
+      <a href="#pedido" class="btn-logzz" style="display:block;width:100%;background:#2E6347;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:15.5px;padding:18px 20px;border-radius:12px;box-shadow:0 8px 20px rgba(46,99,71,.24);">
         CONSULTAR MEU CEP E PAGAR NA ENTREGA →
       </a>
       <p style="font-size:12px;color:#68635C;margin:12px 0 0;">🔒 Pedido sem risco · Pote original de 500g (rende até 40 aplicações)</p>
@@ -135,5 +136,49 @@
     <p style="margin:0 0 6px;"><strong>fio&amp;forma</strong> · Editorial de Beleza e Autocuidado</p>
     <p style="margin:0;">Os resultados podem variar conforme a estrutura e histórico químico de cada fio. Sujeito à disponibilidade de entrega rápida para o CEP informado.</p>
   </footer>
+
+  <!-- POP-UP INTELIGENTE DE RETOMADA (< 45 SEGUNDOS) -->
+  <div id="cod-modal" style="display:none;position:fixed;inset:0;background:rgba(24,22,20,.72);z-index:9999;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:#FFFFFF;border-radius:20px;max-width:400px;width:100%;padding:22px 18px;text-align:center;position:relative;box-shadow:0 20px 45px rgba(0,0,0,.28);">
+      <button onclick="document.getElementById('cod-modal').style.display='none'" aria-label="Fechar" style="position:absolute;top:12px;right:14px;background:#F2EFEA;border:none;width:30px;height:30px;border-radius:50%;font-size:16px;color:#555;cursor:pointer;">✕</button>
+      
+      <span style="display:inline-block;background:#E8F3EC;color:#2E6347;font-size:11px;font-weight:700;padding:4px 11px;border-radius:99px;margin-bottom:10px;">⏳ Reserva rápida • Sem cobrança agora</span>
+      <h3 style="font-family:Georgia,serif;font-weight:500;font-size:21px;line-height:1.25;margin:0 0 8px;color:#181615;">Ficou com alguma dúvida na entrega?</h3>
+      <p style="font-size:13.5px;color:#5A554E;margin:0 0 14px;line-height:1.5;">Você não precisa colocar cartão. Só escolhe o dia da entrega e paga ao entregador quando o pote chegar.</p>
+      
+      <div style="border-radius:12px;overflow:hidden;margin:0 auto 14px;box-shadow:0 4px 14px rgba(0,0,0,.08);">
+        <video src="images/mascara-pote.mp4" autoplay loop muted playsinline style="width:100%;display:block;max-height:190px;object-fit:cover;"></video>
+      </div>
+
+      <a href="#pedido" class="btn-logzz" style="display:block;width:100%;background:#2E6347;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:14.5px;padding:15px 18px;border-radius:12px;box-shadow:0 6px 16px rgba(46,99,71,.25);">
+        CONCLUIR AGENDAMENTO E PAGAR NA ENTREGA →
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var destino = "https://" + "://logzz.com.br" + "/pay/mem5yyzqm/karseell-1-und-rmk";
+      var clickTime = 0;
+      var shown = false;
+      var ctaLinks = document.querySelectorAll('.btn-logzz');
+      ctaLinks.forEach(function(btn){
+        btn.setAttribute('href', destino);
+        btn.addEventListener('click', function(){
+          clickTime = Date.now();
+        });
+      });
+      document.addEventListener('visibilitychange', function(){
+        if (document.visibilityState === 'visible' && clickTime > 0 && !shown) {
+          var elapsed = (Date.now() - clickTime) / 1000;
+          if (elapsed < 45) {
+            shown = true;
+            document.getElementById('cod-modal').style.display = 'flex';
+          }
+          clickTime = 0;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
