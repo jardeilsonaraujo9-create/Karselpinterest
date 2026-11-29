@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Uma rotina prática de três passos no chuveiro para deixar os fios macios e alinhados.">
+  <title>fio&amp;forma · Rotina de 3 passos para recuperar os fios em casa</title>
+  <style>
+    :root{
+      --ink:#292823;--muted:#706e67;--paper:#fbfaf7;--white:#fff;
+      --rose:#b96f68;--rose-dark:#96544e;--sand:#eee9e1;--line:#e9e4dc;
+      --green:#496b58;--radius:18px;--shadow:0 12px 34px rgba(49,39,29,.07);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    .wrap{width:min(100% - 36px,760px);margin-inline:auto}
+    .topbar{padding:17px 0;border-bottom:1px solid var(--line);background:rgba(255,255,255,.72)}
+    .brand{font-family:Georgia,serif;font-size:20px;letter-spacing:.04em;text-align:center}
+    .brand span{color:var(--rose)}
+    .eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:10px;font-weight:750;color:var(--rose-dark)}
+    header.hero{padding:36px 0 24px;text-align:center}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(32px,7.5vw,50px);line-height:1.1;letter-spacing:-.03em;margin:13px auto 16px;max-width:680px}
+    .sub{font-size:16px;color:var(--muted);max-width:560px;margin:0 auto 24px}
+    .media-box{overflow:hidden;border-radius:var(--radius);border:1px solid #e5ddd3;background:#eee8e0;box-shadow:var(--shadow);min-height:220px;display:grid;place-items:center}
+    .media-box img{width:100%;height:auto;object-fit:cover}
+    .intro{padding:24px 0 12px;max-width:650px;margin:auto}
+    .intro p{font-size:15px;color:#4a4842;margin-bottom:14px}
+    .section-heading{text-align:center;padding:34px 0 20px}
+    .section-heading h2{font-family:Georgia,serif;font-size:clamp(28px,6vw,38px);font-weight:500;line-height:1.15;margin:8px 0}
+    .section-heading p{color:var(--muted);font-size:14px;margin:0}
+    .steps{display:grid;gap:18px}
+    .step{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 5px 20px rgba(49,39,29,.035)}
+    .step-media{background:#f0ebe5;overflow:hidden;min-height:180px}
+    .step-media img{width:100%;height:100%;max-height:320px;object-fit:cover}
+    .step-copy{padding:21px 21px 23px}
+    .step-no{display:inline-block;color:var(--rose-dark);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+    .step h3{font-family:Georgia,serif;font-size:24px;line-height:1.18;font-weight:500;margin-bottom:9px}
+    .step p{font-size:14.5px;color:#4f4c46;margin:0}
+    .note{font-size:12.5px;color:var(--muted);padding:13px 15px;background:#f4f1eb;border-radius:12px;margin-top:16px}
+    .reviews{padding:14px 0 8px;display:grid;gap:12px}
+    .review{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}
+    .stars{color:#b7834d;letter-spacing:2px;font-size:13px;margin-bottom:6px}
+    .review blockquote{margin:0 0 9px;font-family:Georgia,serif;font-size:16.5px;line-height:1.4}
+    .review cite{font-style:normal;color:var(--muted);font-size:12px}
+    .offer{margin:38px 0 22px;background:#f1eae3;border-radius:22px;padding:28px 22px;text-align:center;border:1px solid #e8ddd3}
+    .offer h2{font-family:Georgia,serif;font-size:29px;line-height:1.15;font-weight:500;margin:8px 0 13px}
+    .offer p{font-size:14.5px;color:#4e4a44;max-width:570px;margin:0 auto 12px}
+    .payment-list{list-style:none;padding:0;margin:18px auto 22px;display:grid;gap:10px;max-width:480px;text-align:left}
+    .payment-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#3d3b35}
+    .check{flex:0 0 21px;width:21px;height:21px;border-radius:50%;background:#dce7dc;color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:2px}
+    .cta{display:block;width:100%;max-width:520px;margin:0 auto;background:var(--rose);color:#fff;text-decoration:none;border-radius:999px;padding:18px 20px;font-size:14.5px;line-height:1.35;font-weight:800;letter-spacing:.025em;box-shadow:0 8px 18px rgba(185,111,104,.28);transition:background .2s,transform .2s}
+    .cta:hover{background:var(--rose-dark);transform:translateY(-1px)}
+    .secure{font-size:12.5px!important;color:#496b58!important;margin:12px auto 0!important;font-weight:700}
+    .fineprint{font-size:11px!important;color:#777168!important;margin-top:14px!important}
+    footer{padding:22px 0 34px;text-align:center;color:#827d74;font-size:11px}
+    footer a{margin:0 7px}
+    @media(min-width:650px){
+      .wrap{width:min(100% - 56px,760px)}
+      header.hero{padding-top:52px}
+      .step{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+      .step-media{order:2}
+      .step-media img{max-height:100%}
+      .step-copy{padding:30px;align-self:center}
+      .step:nth-child(2) .step-media{order:0}
+      .step:nth-child(2) .step-copy{order:1}
+      .reviews{grid-template-columns:repeat(3,1fr)}
+      .review{padding:16px}
+      .review blockquote{font-size:15.5px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><div class="brand">fio<span>&amp;</span>forma</div></div></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Cuidado em casa · Guia prático</div>
+      <h1>A rotina de 3 passos no chuveiro que devolve o brilho e o alinhamento de salão aos fios</h1>
+      <p class="sub">Poucos minutos no banho, sem gastar fortunas toda semana e com resultado visível já na primeira aplicação.</p>
+      <div class="media-box">
+        <img src="images/capa.jpg" alt="Resultado de cabelo macio e alinhado após a rotina">
+      </div>
+    </header>
+
+    <section class="intro">
+      <p>Você sai do salão com o cabelo impecável, mas, depois de duas ou três lavagens em casa, o ressecamento, o aspecto poroso e o frizz parecem voltar? É frustrante investir tempo e dinheiro e não conseguir manter aquele toque sedoso no dia a dia.</p>
+      <p>O segredo não está em encher o armário de cremes comuns, mas sim na <strong>ordem exata de selagem da cutícula</strong> durante o banho. Veja os 3 passos simples para incluir na sua rotina hoje mesmo.</p>
+    </section>
+
+    <section aria-labelledby="routine-title">
+      <div class="section-heading">
+        <div class="eyebrow">Seu momento de cuidado</div>
+        <h2 id="routine-title">A rotina em 3 passos</h2>
+        <p>Salve este guia para consultar no seu próximo banho.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <div class="step-media">
+            <img src="images/passo1.jpg" alt="Aplicação suave do shampoo no couro cabeludo">
+          </div>
+          <div class="step-copy">
+            <span class="step-no">Passo 1</span>
+            <h3>Comece com uma limpeza gentil</h3>
+            <p>Molhe bem os fios com água morna ou fria e aplique o shampoo apenas no couro cabeludo. Massageie com a ponta dos dedos, sem esfregar o comprimento. Enxágue completamente e deixe a própria espuma limpar o restante dos fios sem ressecar as pontas.</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-media">
+            <img src="images/passo2.jpg" alt="Textura da máscara de tratamento profundo">
+          </div>
+          <div class="step-copy">
+            <span class="step-no">Passo 2 · O segredo do alinhamento</span>
+            <h3>Selagem profunda com máscara concentrada</h3>
+            <p>Retire o excesso de água com uma toalha e aplique uma máscara de tratamento de alta densidade no comprimento e pontas, enluvando mecha a mecha. Deixe agir por <strong>5 minutos no chuveiro</strong> para que os ativos penetrem na fibra capilar e alinhem as cutículas imediatamente.</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-media">
+            <img src="images/passo3.jpg" alt="Cabelo finalizado com brilho espelhado">
+          </div>
+          <div class="step-copy">
+            <span class="step-no">Passo 3</span>
+            <h3>Enxágue e finalize sem pressa</h3>
+            <p>Enxágue retirando todo o excesso do produto. Desembarace com cuidado começando sempre pelas pontas e finalize como preferir. Evite água muito quente para manter o selamento e o brilho espelhado por muito mais dias.</p>
+          </div>
+        </article>
+      </div>
+      <p class="note"><strong>Dica extra:</strong> Para cabelos muito ressecados ou com química, repita essa rotina de 1 a 2 vezes por semana para manter os fios sempre disciplinados e sem frizz.</p>
+    </section>
+
+    <section aria-labelledby="voices-title">
+      <div class="section-heading">
+        <div class="eyebrow">Experiências de leitoras</div>
+        <h2 id="voices-title">Quem testou a rotina aprovou</h2>
+        <p>Veja o relato de quem incluiu os 3 passos no banho.</p>
+      </div>
+      <div class="reviews">
+        <article class="review">
+          <div class="stars" aria-label="Avaliação de cinco estrelas">★★★★★</div>
+          <blockquote>“Meu cabelo estava super elástico por conta das luzes. Fiz o passo a passo no chuveiro e na primeira vez já senti o fio desmaiar na hora de enxaguar.”</blockquote>
+          <cite>— Camila R., 34 anos</cite>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="Avaliação de cinco estrelas">★★★★★</div>
+          <blockquote>“Gastava uma nota com reconstrução no salão todo mês. Essa máscara do Passo 2 deixou meu cabelo com o mesmo brilho e sem frizz em 5 minutinhos.”</blockquote>
+          <cite>— Fernanda M., 41 anos</cite>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="Avaliação de cinco estrelas">★★★★★</div>
+          <blockquote>“Amei a facilidade de pedir e pagar só quando o motoboy entregou aqui em casa. Chegou no dia seguinte e o cheiro da máscara é maravilhoso.”</blockquote>
+          <cite>— Juliana S., 29 anos</cite>
+        </article>
+      </div>
+    </section>
+
+    <section class="offer" id="pedido" aria-labelledby="offer-title">
+      <div class="eyebrow">Condição especial da distribuidora</div>
+      <h2 id="offer-title">Quer testar a máscara original usada no Passo 2 sem risco?</h2>
+      <p>Como a procura por essa rotina explodiu esta semana, conseguimos liberar um lote direto da distribuidora com <strong>Pagamento Somente na Entrega</strong> para as cidades atendidas.</p>
+      <ul class="payment-list">
+        <li><span class="check">✓</span><span><strong>Você só paga quando receber em mãos:</strong> nenhum dado de cartão de crédito é pedido nesta página.</span></li>
+        <li><span class="check">✓</span><span><strong>Entrega rápida agendada:</strong> consulte seu CEP e escolha o melhor dia para receber.</span></li>
+        <li><span class="check">✓</span><span><strong>Facilidade na porta:</strong> pague no Pix ou na maquininha direto ao entregador.</span></li>
+      </ul>
+      <a class="cta" href="#pedido">
+        VERIFICAR ENTREGA NA MINHA CIDADE E PEDIR AGORA
+      </a>
+      <p class="secure">🔒 Compra 100% segura · Sem cobrança online</p>
+      <p class="fineprint">A modalidade de pagamento na entrega depende da disponibilidade logística para o CEP informado. Confira valores e prazos na tela seguinte antes de concluir o agendamento.</p>
+    </section>
+  </main>
+
+  <footer class="wrap" id="contato">
+    <p>Conteúdo editorial de cuidados capilares. Os resultados podem variar de acordo com a estrutura e histórico químico de cada fio.</p>
+    <p><a href="#pedido">Política de Privacidade</a> · <a href="#pedido">Termos de Uso</a></p>
+  </footer>
+</body>
+</html>
