@@ -125,7 +125,7 @@
         <video src="images/mascara-pote.mp4" autoplay loop muted playsinline style="width:100%;display:block;max-height:320px;object-fit:cover;"></video>
       </div>
 
-      <a href="#pedido" class="btn-logzz" style="display:block;width:100%;background:#2E6347;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:15.5px;padding:18px 20px;border-radius:12px;box-shadow:0 8px 20px rgba(46,99,71,.24);">
+      <a href="https://entrega.logzz.com.br/pay/mem5yyzqm/karseell-1-und-rmk" class="btn-logzz" style="display:block;width:100%;background:#2E6347;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:15.5px;padding:18px 20px;border-radius:12px;box-shadow:0 8px 20px rgba(46,99,71,.24);">
         CONSULTAR MEU CEP E PAGAR NA ENTREGA →
       </a>
       <p style="font-size:12px;color:#68635C;margin:12px 0 0;">🔒 Pedido sem risco · Pote original de 500g (rende até 40 aplicações)</p>
@@ -150,7 +150,7 @@
         <video src="images/mascara-pote.mp4" autoplay loop muted playsinline style="width:100%;display:block;max-height:190px;object-fit:cover;"></video>
       </div>
 
-      <a href="#pedido" class="btn-logzz" style="display:block;width:100%;background:#2E6347;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:14.5px;padding:15px 18px;border-radius:12px;box-shadow:0 6px 16px rgba(46,99,71,.25);">
+      <a href="https://entrega.logzz.com.br/pay/mem5yyzqm/karseell-1-und-rmk" class="btn-logzz" style="display:block;width:100%;background:#2E6347;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:14.5px;padding:15px 18px;border-radius:12px;box-shadow:0 6px 16px rgba(46,99,71,.25);">
         CONCLUIR AGENDAMENTO E PAGAR NA ENTREGA →
       </a>
     </div>
@@ -171,7 +171,6 @@
 
   <script>
     (function(){
-      var destino = "https://" + "://logzz.com.br" + "/pay/mem5yyzqm/karseell-1-und-rmk";
       var clickTime = 0;
       var shown = false;
       var timer = null;
@@ -181,6 +180,7 @@
         var overlay = document.getElementById('loading-overlay');
         var bar = document.getElementById('loading-bar');
         var pct = document.getElementById('loading-pct');
+        if (!overlay) return;
         overlay.style.display = 'flex';
         var start = Date.now();
         var duration = 6000;
@@ -194,14 +194,15 @@
       }
 
       ctaLinks.forEach(function(btn){
-        var urlFinal = destino;
-        if (window.location.search) {
-          urlFinal += "?" + window.location.search.substring(1);
+        var rawHref = btn.getAttribute('href');
+        if (window.location.search && rawHref && rawHref.indexOf('http') === 0) {
+          var sep = rawHref.indexOf('?') !== -1 ? '&' : '?';
+          btn.setAttribute('href', rawHref + sep + window.location.search.substring(1));
         }
-        btn.setAttribute('href', urlFinal);
         btn.addEventListener('click', function(){
           clickTime = Date.now();
-          document.getElementById('cod-modal').style.display = 'none';
+          var modal = document.getElementById('cod-modal');
+          if (modal) modal.style.display = 'none';
           startProgress();
         });
       });
@@ -209,11 +210,13 @@
       document.addEventListener('visibilitychange', function(){
         if (document.visibilityState === 'visible' && clickTime > 0) {
           clearInterval(timer);
-          document.getElementById('loading-overlay').style.display = 'none';
+          var overlay = document.getElementById('loading-overlay');
+          if (overlay) overlay.style.display = 'none';
           var elapsed = (Date.now() - clickTime) / 1000;
           if (elapsed < 45 && !shown) {
             shown = true;
-            document.getElementById('cod-modal').style.display = 'flex';
+            var modal = document.getElementById('cod-modal');
+            if (modal) modal.style.display = 'flex';
           }
           clickTime = 0;
         }
@@ -221,7 +224,8 @@
 
       window.addEventListener('pageshow', function(){
         clearInterval(timer);
-        document.getElementById('loading-overlay').style.display = 'none';
+        var overlay = document.getElementById('loading-overlay');
+        if (overlay) overlay.style.display = 'none';
       });
     })();
   </script>
