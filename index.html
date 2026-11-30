@@ -175,6 +175,11 @@
           }
           clickTime = 0;
         }
+              window.addEventListener('pageshow', function(){
+        clearInterval(timer);
+        document.getElementById('loading-overlay').style.display = 'none';
+      });
+
       });
     })();
   </script>
